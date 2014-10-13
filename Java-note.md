@@ -7,5 +7,10 @@
 UI层处理异常的注意点：
 UI层和其下逻辑层的区别是UI层的出错信息是被用户看，而其下层逻层出错信息是被程序员看到，用户希望看到友好的提示信息。为到达这一目的，我们可以设一个屏障，屏障可以捕获所有遗漏的异常，从而阻止程序直接挂掉，屏障当然恢复不了运行，但可以记录错误便于日后调试，还可以输出友好信息给用户。Spring和Struts就有这样的处理。还有一点需要注意，用户的传入参数出现非法的概率很高，所以控制层接受到参数时一定要校验，而不是原封不动的传到其低层模块。
 
+# 2. Java Painting[2]
+对于Swing控件，系统触发和app触发的reqeust都是调用paint()，永远不回调用update()。程序可能会通过repaint()在未来调用paint(),但是不能直接调用paint()。
+应该以传入参数的方式调用repaint()，否则整个控件都将被更新。
+
 # Reference
 [1]http://blog.csdn.net/yanquan345/article/details/19633623
+[2]http://www.oracle.com/technetwork/java/painting-140037.html
